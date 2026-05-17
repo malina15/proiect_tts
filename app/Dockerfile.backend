@@ -1,0 +1,18 @@
+# Build using -> 
+# docker build -t wasaphoto-backend:latest -f Dockerfile.backend .
+#
+# Execute the Dockerfile.backend using ->
+# docker run -it -p 3000:3000 --rm wasaphoto-backend:latest (*)
+# (*) Since we don't care about having persistent data we don't need a volume (-v)
+
+FROM golang:1.17 as backend_compiler
+RUN mkdir /Executable/
+WORKDIR /GoFiles/
+COPY . .
+RUN go build -o /Executable/ ./cmd/webapi
+
+FROM debian:stable
+WORKDIR /executable_backend/
+COPY --from=backend_compiler /Executable/ .
+EXPOSE 3000
+CMD ["./webapi"]

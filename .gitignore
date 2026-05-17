@@ -1,0 +1,21 @@
+# Playwright
+test-results/
+playwright-report/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+selenium-report.html
+
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Editor config
+.vscode/settings.json
+
+# Intern
+GHID_PROIECT.md

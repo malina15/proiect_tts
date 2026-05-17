@@ -1,0 +1,23 @@
+{
+  "name": "proiect-tts-t6",
+  "version": "1.0.0",
+  "description": "T6 - Testarea interfetei grafice a unei aplicatii web: Selenium vs Playwright",
+  "scripts": {
+    "test:playwright": "npx playwright test",
+    "test:playwright:headed": "npx playwright test --headed",
+    "test:playwright:debug": "npx playwright test --debug",
+    "test:playwright:report": "npx playwright show-report",
+    "test:playwright:auth": "npx playwright test tests/playwright/auth.spec.js",
+    "test:playwright:nav": "npx playwright test tests/playwright/navigation.spec.js",
+    "test:playwright:forms": "npx playwright test tests/playwright/form-validation.spec.js",
+    "test:playwright:compat": "npx playwright test tests/playwright/compatibility.spec.js",
+    "test:selenium": "pytest tests/selenium/ -v --html=selenium-report.html",
+    "test:selenium:auth": "pytest tests/selenium/test_auth.py -v",
+    "test:selenium:nav": "pytest tests/selenium/test_navigation.py -v",
+    "test:selenium:forms": "pytest tests/selenium/test_form_validation.py -v",
+    "test:all": "npm run test:playwright && npm run test:selenium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

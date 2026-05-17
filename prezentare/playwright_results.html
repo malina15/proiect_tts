@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Playwright Results</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 14px;
+  padding: 2em 3em;
+  min-height: 100vh;
+}
+.header {
+  border-bottom: 1px solid #1e3a5f;
+  padding-bottom: 1em;
+  margin-bottom: 1.5em;
+}
+.header h1 { font-size: 1.1em; color: #60a5fa; font-weight: 600; }
+.header p  { color: #64748b; font-size: 0.85em; margin-top: 0.3em; }
+.browser-block { margin-bottom: 1.2em; }
+.browser-label {
+  color: #94a3b8;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4em;
+}
+.test-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.18em 0;
+  color: #cbd5e1;
+  font-size: 0.88em;
+}
+.check { color: #22c55e; font-weight: bold; }
+.duration { color: #475569; font-size: 0.82em; margin-left: auto; }
+.summary {
+  margin-top: 2em;
+  padding-top: 1.2em;
+  border-top: 1px solid #1e3a5f;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+.passed {
+  background: #16a34a;
+  color: #fff;
+  padding: 0.3em 1em;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 1em;
+}
+.stat { color: #64748b; font-size: 0.9em; }
+.stat span { color: #e2e8f0; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Playwright Test Results — T6 WASAphoto</h1>
+  <p>npm run test:playwright &nbsp;·&nbsp; 21 teste &times; 3 browsere &nbsp;·&nbsp; Mai 2026</p>
+</div>
+
+<div class="browser-block">
+  <div class="browser-label">chromium</div>
+  <div class="test-line"><span class="check">&#10003;</span> auth.spec.js &rsaquo; TC-PW-01 - Login cu identificator valid redirecteaza catre chats <span class="duration">927ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> auth.spec.js &rsaquo; TC-PW-02 - Buton dezactivat cand campul este gol <span class="duration">287ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> auth.spec.js &rsaquo; TC-PW-03 - Buton dezactivat cu mai putin de 3 caractere <span class="duration">314ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> auth.spec.js &rsaquo; TC-PW-04 - Buton activ cu identificator de 3 pana la 16 caractere <span class="duration">280ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> auth.spec.js &rsaquo; TC-PW-05 - Cont nou creat automat pentru utilizator unic <span class="duration">2.3s</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> navigation.spec.js &rsaquo; TC-PW-06 - Navbar vizibil dupa autentificare <span class="duration">343ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> navigation.spec.js &rsaquo; TC-PW-07 - Brandul WASAphoto este afisat in navbar <span class="duration">366ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> navigation.spec.js &rsaquo; TC-PW-08 - Click pe profil redirecteaza catre pagina utilizatorului <span class="duration">1.4s</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> navigation.spec.js &rsaquo; TC-PW-09 - Ruta inexistenta afiseaza mesajul de eroare 404 <span class="duration">397ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> navigation.spec.js &rsaquo; TC-PW-10 - Logout redirecteaza catre pagina de login <span class="duration">416ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> form-validation.spec.js &rsaquo; TC-PW-11 - Input accepta exact 3 caractere (minim valid) <span class="duration">267ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> form-validation.spec.js &rsaquo; TC-PW-12 - Input accepta 16 caractere (maxim valid) <span class="duration">296ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> form-validation.spec.js &rsaquo; TC-PW-13 - Atributul maxlength limiteaza inputul la 16 caractere <span class="duration">284ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> form-validation.spec.js &rsaquo; TC-PW-14 - Input accepta underscore si cratima <span class="duration">291ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> form-validation.spec.js &rsaquo; TC-PW-15 - Titlul paginii de login este vizibil si corect <span class="duration">253ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-VP-Desktop-FHD: pagina de login se randeaza la 1920x1080 <span class="duration">269ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-VP-Desktop-HD: pagina de login se randeaza la 1280x720 <span class="duration">291ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-VP-Tableta: pagina de login se randeaza la 768x1024 <span class="duration">260ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-VP-Mobil-iPhone: pagina de login se randeaza la 375x667 <span class="duration">275ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-16 - Inputul ramane functional la rezolutie mobila (375x667) <span class="duration">296ms</span></div>
+  <div class="test-line"><span class="check">&#10003;</span> compatibility.spec.js &rsaquo; TC-PW-17 - Inputul ramane functional la rezolutie tableta (768x1024) <span class="duration">285ms</span></div>
+</div>
+
+<div class="browser-block">
+  <div class="browser-label">firefox &nbsp;·&nbsp; webkit &nbsp;—&nbsp; 21/21 fiecare &nbsp;&#10003;</div>
+</div>
+
+<div class="summary">
+  <span class="passed">63 passed</span>
+  <span class="stat">Durata: <span>41.1s</span></span>
+  <span class="stat">Browsere: <span>Chromium · Firefox · WebKit</span></span>
+  <span class="stat">Workers: <span>1</span></span>
+</div>
+
+</body>
+</html>

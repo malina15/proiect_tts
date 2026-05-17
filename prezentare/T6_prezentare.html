@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<title>T6 — Testarea Interfetei Grafice Web</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.deck {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 2.2em 3.5em;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.slide.active { display: flex; flex-direction: column; }
+
+/* Title slide */
+.slide.title {
+  background: #0f172a;
+  color: #f1f5f9;
+  justify-content: center;
+}
+.slide.title h1 {
+  font-size: 2.4em;
+  font-weight: 700;
+  color: #f1f5f9;
+  border-bottom: 4px solid #3b82f6;
+  padding-bottom: 0.3em;
+  margin-bottom: 0.3em;
+}
+.slide.title h2 {
+  font-size: 1.2em;
+  color: #94a3b8;
+  font-weight: 400;
+  margin-bottom: 3em;
+}
+.slide.title .meta {
+  font-size: 0.85em;
+  color: #475569;
+  border-top: 1px solid #1e293b;
+  padding-top: 1em;
+}
+
+/* Regular slide headings */
+.slide h1 {
+  font-size: 1.7em;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.7em;
+  flex-shrink: 0;
+}
+
+.slide h2 { font-size: 1.1em; font-weight: 600; color: #334155; margin: 0.5em 0 0.2em; }
+.slide h3 { font-size: 0.95em; font-weight: 600; color: #2563eb; margin: 0.4em 0 0.2em; }
+
+.slide p { margin: 0.3em 0; }
+.slide ul { padding-left: 1.4em; margin: 0.2em 0; }
+.slide li { margin-bottom: 0.2em; }
+
+/* Two-column layout */
+.cols { display: flex; gap: 2em; flex: 1; min-height: 0; }
+.col { flex: 1; min-width: 0; overflow: hidden; }
+.col-wide { flex: 1.3; }
+.col-narrow { flex: 0.7; }
+
+/* Code blocks */
+pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 0.7em 1em;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.72em;
+  line-height: 1.5;
+  overflow: hidden;
+  margin: 0.4em 0;
+  white-space: pre;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.84em; margin: 0.4em 0; }
+th { background: #0f172a; color: #f1f5f9; padding: 6px 10px; text-align: left; font-weight: 600; }
+td { padding: 5px 10px; border-bottom: 1px solid #e2e8f0; }
+tr:nth-child(even) td { background: #f1f5f9; }
+
+/* Boxes */
+.box {
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+  padding: 0.5em 0.9em;
+  border-radius: 0 5px 5px 0;
+  margin: 0.35em 0;
+  font-size: 0.9em;
+}
+.box strong { display: block; margin-bottom: 0.1em; font-size: 0.95em; }
+.box-slate { border-color: #475569; background: #f1f5f9; }
+.box-green { border-color: #16a34a; background: #f0fdf4; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  border-radius: 3px;
+  padding: 1px 7px;
+  font-size: 0.75em;
+  font-weight: 600;
+  margin: 1px 2px;
+}
+.tag-red   { background: #fee2e2; color: #b91c1c; }
+.tag-green { background: #dcfce7; color: #15803d; }
+
+/* Badge */
+.badge-pass {
+  display: inline-block;
+  background: #16a34a;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+/* Arch diagram */
+.arch {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.75em;
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 0.8em 1.1em;
+  border-radius: 6px;
+  line-height: 1.8;
+  margin: 0.4em 0;
+  white-space: pre;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 1.5em;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+}
+.nav button {
+  background: #1e3a5f;
+  color: #93c5fd;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  padding: 0.35em 1.1em;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.nav button:hover { background: #2563eb; color: #fff; }
+.nav button:disabled { opacity: 0.3; cursor: default; }
+.counter { color: #64748b; font-size: 0.82em; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide title active">
+  <h1>T6 &mdash; Testarea Interfetei Grafice Web</h1>
+  <h2>Selenium WebDriver &nbsp;&middot;&nbsp; Playwright</h2>
+  <div class="meta">Ispravnic Malina &nbsp;&middot;&nbsp; Testarea Tehnicilor Software &nbsp;&middot;&nbsp; Mai 2026</div>
+</div>
+
+<!-- SLIDE 2: CONTEXT -->
+<div class="slide">
+  <h1>Contextul proiectului</h1>
+  <p><strong>Aplicatie testata (SUT):</strong> WASAphoto &mdash; retea sociala cu functionalitate de messenger</p>
+  <div class="cols" style="margin-top:0.5em">
+    <div class="col col-wide">
+      <h3>Stack tehnic</h3>
+      <ul>
+        <li>Backend: Go + SQLite, REST API pe <code>:3000</code></li>
+        <li>Frontend: Vue 3 + Bootstrap 5, hash routing (<code>/#/chats</code>)</li>
+        <li>Autentificare fara parola: username &rarr; token in <code>localStorage</code></li>
+      </ul>
+      <h3 style="margin-top:0.6em">Ce am testat</h3>
+      <ul>
+        <li>Autentificare si inregistrare automata</li>
+        <li>Navigare post-login (navbar, rute, logout)</li>
+        <li>Validare formular &mdash; Boundary Value Analysis [3, 16] caractere</li>
+        <li>Compatibilitate cross-browser (Chromium, Firefox, WebKit)</li>
+        <li>Responsive design (4 rezolutii: mobil, tableta, HD, FHD)</li>
+      </ul>
+    </div>
+    <div class="col col-narrow">
+      <div class="arch">Browser
+ Vue 3 + Bootstrap
+     │ HTTP Bearer
+     ▼
+Go HTTP Server
+  httprouter
+     │
+     ▼
+  SQLite
+/tmp/media/</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: SELENIUM -->
+<div class="slide">
+  <h1>Framework 1 &mdash; Selenium WebDriver</h1>
+  <p><strong>Creat in 2004 &middot; Python 3 + pytest &middot; Protocol W3C WebDriver (HTTP REST)</strong></p>
+  <div class="arch">Test Python  ──→  selenium lib  ──→  ChromeDriver (HTTP)  ──→  Chrome</div>
+  <div class="cols" style="margin-top:0.4em">
+    <div class="col">
+      <h3>Avantaje</h3>
+      <ul>
+        <li>Standard W3C, independent de vendor</li>
+        <li>Ecosistem matur &mdash; 20+ ani, documentatie bogata</li>
+        <li>Orice limbaj: Java, Python, C#, Ruby</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Dezavantaje</h3>
+      <ul>
+        <li><code>WebDriverWait</code> explicit inaintea fiecarui element</li>
+        <li>Driver separat per browser, versiuni sincronizate manual</li>
+        <li>Fara raportare avansata built-in</li>
+        <li>Comunicare HTTP &mdash; latenta per comanda</li>
+      </ul>
+    </div>
+  </div>
+  <pre><code># Trebuie sa asteptam manual — o omisiune produce test instabil (flaky)
+inp = WebDriverWait(driver, 5).until(
+    EC.visibility_of_element_located((By.CSS_SELECTOR, 'input[placeholder="Your name"]'))
+)</code></pre>
+</div>
+
+<!-- SLIDE 4: PLAYWRIGHT -->
+<div class="slide">
+  <h1>Framework 2 &mdash; Playwright</h1>
+  <p><strong>Lansat de Microsoft in 2020 &middot; JavaScript + @playwright/test &middot; Protocol CDP / WebSocket</strong></p>
+  <div class="arch">Test JS  ──→  Playwright Node.js  ──→  WebSocket / CDP  ──→  Chromium │ Firefox │ WebKit</div>
+  <div class="cols" style="margin-top:0.4em">
+    <div class="col">
+      <h3>Avantaje</h3>
+      <ul>
+        <li>Auto-waiting incorporat &mdash; nu scriem <code>WebDriverWait</code></li>
+        <li>Chromium + Firefox + WebKit dintr-o instalare</li>
+        <li>Screenshot + video + trace la esec, automat</li>
+        <li><code>waitForURL</code> gestioneaza hash routing transparent</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Dezavantaje</h3>
+      <ul>
+        <li>Ecosistem mai tanar (5 ani)</li>
+        <li>Browserele se descarca separat (~300 MB)</li>
+        <li>Node.js obligatoriu in pipeline</li>
+      </ul>
+    </div>
+  </div>
+  <pre><code>// Auto-waiting: Playwright verifica existenta, vizibilitate, stare — automat
+await expect(page.locator('button.btn-dark')).toBeDisabled();</code></pre>
+</div>
+
+<!-- SLIDE 5: DIRECT COMPARISON CODE -->
+<div class="slide">
+  <h1>Comparatie directa &mdash; acelasi test in ambele</h1>
+  <p><strong>Caz:</strong> butonul de login trebuie sa fie dezactivat cand campul este gol</p>
+  <div class="cols" style="margin-top:0.4em">
+    <div class="col">
+      <h3>Selenium &mdash; Python</h3>
+      <pre><code>def test_buton_dezactivat(self, driver):
+    driver.get(BASE_URL)
+    WebDriverWait(driver, 5).until(
+        EC.visibility_of_element_located(
+            (By.CSS_SELECTOR,
+             'input[placeholder="Your name"]')
+        )
+    )
+    btn = WebDriverWait(driver, 5).until(
+        EC.presence_of_element_located(
+            (By.CSS_SELECTOR, "button.btn-dark")
+        )
+    )
+    assert not btn.is_enabled()</code></pre>
+      <p><span class="tag tag-red">12 linii</span> <span class="tag tag-red">2 &times; WebDriverWait scris manual</span></p>
+    </div>
+    <div class="col">
+      <h3>Playwright &mdash; JavaScript</h3>
+      <pre><code>test('buton dezactivat - camp gol',
+  async ({ page }) => {
+    await page.goto('/');
+    await page.waitForSelector(
+      'input[placeholder="Your name"]'
+    );
+    await expect(
+      page.locator('button.btn-dark')
+    ).toBeDisabled();
+});</code></pre>
+      <p><span class="tag tag-green">7 linii</span> <span class="tag tag-green">auto-waiting implicit</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: COMPARISON TABLE -->
+<div class="slide">
+  <h1>Comparatie pe criterii</h1>
+  <table>
+    <tr><th>Criteriu</th><th>Selenium</th><th>Playwright</th></tr>
+    <tr><td>Asteptare elemente</td><td><code>WebDriverWait</code> explicit</td><td>Auto-waiting incorporat</td></tr>
+    <tr><td>Multi-browser</td><td>Driver separat per browser</td><td>Chromium, Firefox, WebKit built-in</td></tr>
+    <tr><td>Raportare esec</td><td>Manuala (hook pytest)</td><td>Screenshot + video + trace automat</td></tr>
+    <tr><td>Protocol</td><td>HTTP REST &mdash; latenta per comanda</td><td>WebSocket persistent &mdash; mai rapid</td></tr>
+    <tr><td>Linii de cod / test</td><td>~12&ndash;15 (cu waits)</td><td>~5&ndash;8</td></tr>
+    <tr><td>Setup</td><td><code>pip install</code> + driver manual</td><td><code>npm install</code> + <code>npx playwright install</code></td></tr>
+    <tr><td>Utilitate SPA</td><td>Posibila, cu disciplina</td><td>Naturala &mdash; proiectat pentru SPA</td></tr>
+    <tr><td>Maturitate</td><td>20+ ani</td><td>5 ani, in crestere rapida</td></tr>
+  </table>
+</div>
+
+<!-- SLIDE 7: TESTS + TECHNIQUES -->
+<div class="slide">
+  <h1>Suite de teste + Tehnici aplicate</h1>
+  <table>
+    <tr><th>Categorie</th><th>Playwright</th><th>Selenium</th></tr>
+    <tr><td>Autentificare</td><td>TC-PW-01&hellip;05 (5 teste)</td><td>TC-SE-01&hellip;06 (6 teste)</td></tr>
+    <tr><td>Navigare post-login</td><td>TC-PW-06&hellip;10 (5 teste)</td><td>TC-SE-07&hellip;12 (6 teste)</td></tr>
+    <tr><td>Validare formular</td><td>TC-PW-11&hellip;15 (5 teste)</td><td>TC-SE-13&hellip;15 (3 teste)</td></tr>
+    <tr><td>Compatibilitate viewport</td><td>TC-PW-VP + 16, 17 (6 teste)</td><td>TC-SE-10, 11 (2 teste)</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>21 teste</strong></td><td><strong>17 teste</strong></td></tr>
+  </table>
+  <h3 style="margin-top:0.6em">Tehnici de testare aplicate</h3>
+  <ul>
+    <li><em>Boundary Value Analysis</em> &mdash; testam la granitele domeniului [3, 16] caractere: N=2 (invalid), N=3 (minim valid), N=16 (maxim valid), N=20 (trunchiat de browser)</li>
+    <li><em>Equivalence Partitioning</em> &mdash; clase: sub-minim, valid, peste-maxim</li>
+    <li><em>Smoke testing</em> &mdash; TC-PW-01 si TC-SE-02 verifica ca aplicatia porneste inainte de restul suitei</li>
+    <li><em>Regression testing</em> &mdash; rulam suita dupa fiecare modificare a aplicatiei</li>
+  </ul>
+</div>
+
+<!-- SLIDE 8: MOTIVATION -->
+<div class="slide">
+  <h1>De ce am ales Playwright</h1>
+  <div class="box">
+    <strong>WASAphoto este SPA &mdash; Selenium nu e proiectat pentru asta</strong>
+    Toate tranzitiile din WASAphoto se petrec asincron. In Selenium trebuia sa scriem <code>WebDriverWait</code> inaintea fiecarei interactiuni &mdash; o singura omisiune produce test flaky. In Playwright fiecare actiune asteapta automat ca elementul sa fie gata.
+  </div>
+  <div class="box">
+    <strong>Multi-browser fara drivere separate</strong>
+    Am rulat acelasi set de teste pe Chromium, Firefox si WebKit dintr-un singur <code>playwright.config.js</code>. Cu Selenium am fi gestionat trei drivere separate cu versiuni sincronizate manual &mdash; am intampinat deja un bug cu webdriver-manager care descarca fisierul gresit.
+  </div>
+  <div class="box">
+    <strong>Stim imediat ce a picat si de ce</strong>
+    La orice test esuat: screenshot + video + trace cu toata activitatea de retea &mdash; fara nicio linie de cod scrisa de noi. In Selenium captura de ecran la esec necesita un hook <code>pytest</code> separat.
+  </div>
+  <p style="margin-top:0.5em;font-size:0.88em;color:#475569">Am inclus Selenium pentru studiul comparativ. Ramane relevant in proiecte Java/.NET cu suita existenta sau cand trebuie testare IE 11.</p>
+</div>
+
+<!-- SLIDE 9: AI REPORT -->
+<div class="slide">
+  <h1>Raport AI &mdash; GitHub Copilot vs teste finale</h1>
+  <p>Am generat 6 teste cu Copilot (3 Playwright + 3 Selenium) si le-am comparat cu versiunile finale.</p>
+  <div class="cols" style="margin-top:0.4em">
+    <div class="col">
+      <h3>Ce a gresit Copilot in toate cazurile</h3>
+      <ul>
+        <li>Selectori generici: <code>'input'</code>, <code>'button'</code>, <code>'nav'</code></li>
+        <li>Lipsa <code>WebDriverWait</code> in Selenium &rarr; flaky</li>
+        <li><code>waitForNavigation</code> in loc de <code>waitForURL</code> &rarr; nu functioneaza cu hash routing</li>
+        <li>URL absolute in loc de relative &rarr; incompatibile cu <code>baseURL</code></li>
+        <li>Lipsa <code>await</code> pe apeluri asincrone</li>
+      </ul>
+      <p style="margin-top:0.5em;font-size:0.88em"><strong>Niciun test generat nu a trecut din prima in conditii reale.</strong></p>
+    </div>
+    <div class="col">
+      <h3>Exemplu: AI &rarr; Final</h3>
+      <pre><code>// AI generat — ESUAT
+test('button disabled', async ({ page }) => {
+  await page.goto('http://localhost:8081');
+  const button = page.locator('button');
+  await expect(button).toBeDisabled();
+});</code></pre>
+      <pre><code>// Versiunea finala — PASSED
+await page.goto('/');
+await page.waitForSelector(INPUT_SELECTOR);
+await expect(
+  page.locator(BTN_SELECTOR)
+).toBeDisabled();</code></pre>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: RESULTS + CONCLUSIONS -->
+<div class="slide">
+  <h1>Rezultate si concluzii</h1>
+  <div class="cols">
+    <div class="col">
+      <h3>Playwright &mdash; 63 rulari (21 &times; 3 browsere) <span class="badge-pass">PASSED</span></h3>
+      <pre><code>Chromium   21/21  ✓  ~28s   ~160 linii cod
+Firefox    21/21  ✓  ~34s
+WebKit     21/21  ✓  ~31s</code></pre>
+      <h3 style="margin-top:0.5em">Selenium &mdash; 15 rulari, Chrome headless <span class="badge-pass">PASSED</span></h3>
+      <pre><code>test_auth.py         6/6  ✓
+test_navigation.py   6/6  ✓   ~211 linii (+32%)
+test_form_validation 3/3  ✓   ~3.5s / test</code></pre>
+    </div>
+    <div class="col">
+      <h3>Ce am invatat</h3>
+      <p>Diferenta nu e de sintaxa &mdash; e de model mental. In Selenium gestionam explicit fiecare asteptare. In Playwright scriem ce vrem sa se intample si framework-ul asteapta singur. Pe o SPA cu navigare asincrona asta inseamna zero teste flaky.</p>
+      <div class="box" style="margin-top:0.5em">
+        <strong>Alegem Playwright cand:</strong>
+        aplicatia e SPA, avem cerinta cross-browser, vrem diagnosticare rapida la esec
+      </div>
+      <div class="box-slate box" style="margin-top:0.3em">
+        <strong>Alegem Selenium cand:</strong>
+        lucram in Java/C# cu suita existenta, testam browsere vechi (IE 11), ecosistemul e bazat pe WebDriver
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- Navigation bar -->
+<div class="nav">
+  <button id="prev" onclick="go(-1)" disabled>&larr; Inapoi</button>
+  <span class="counter"><span id="cur">1</span> / <span id="tot"></span></span>
+  <button id="next" onclick="go(1)">Inainte &rarr;</button>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var cur = 0;
+  document.getElementById('tot').textContent = slides.length;
+
+  function go(dir) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(slides.length - 1, cur + dir));
+    slides[cur].classList.add('active');
+    document.getElementById('cur').textContent = cur + 1;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === slides.length - 1;
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    go(-1);
+  });
+</script>
+</body>
+</html>

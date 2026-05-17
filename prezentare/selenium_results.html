@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Selenium Results</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 14px;
+  padding: 2em 3em;
+  min-height: 100vh;
+}
+.header {
+  border-bottom: 1px solid #1e3a5f;
+  padding-bottom: 1em;
+  margin-bottom: 1.5em;
+}
+.header h1 { font-size: 1.1em; color: #a78bfa; font-weight: 600; }
+.header p  { color: #64748b; font-size: 0.85em; margin-top: 0.3em; }
+.test-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.18em 0;
+  color: #cbd5e1;
+  font-size: 0.88em;
+}
+.check   { color: #22c55e; font-weight: bold; }
+.label   { color: #64748b; min-width: 11em; font-size: 0.82em; }
+.duration { color: #475569; font-size: 0.82em; margin-left: auto; }
+.sep {
+  margin: 0.8em 0;
+  color: #1e3a5f;
+}
+.summary {
+  margin-top: 2em;
+  padding-top: 1.2em;
+  border-top: 1px solid #1e3a5f;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+.passed {
+  background: #16a34a;
+  color: #fff;
+  padding: 0.3em 1em;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 1em;
+}
+.stat { color: #64748b; font-size: 0.9em; }
+.stat span { color: #e2e8f0; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Selenium WebDriver Results — T6 WASAphoto</h1>
+  <p>pytest tests/selenium/ -v &nbsp;·&nbsp; Chrome headless &nbsp;·&nbsp; Mai 2026</p>
+</div>
+
+<div class="test-line"><span class="label">test_auth.py</span><span class="check">&#10003;</span> TC-SE-01 - Login cu identificator valid redirecteaza catre chats <span class="duration">2.1s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-02 - Input vizibil pe pagina de login <span class="duration">0.8s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-03 - Buton dezactivat cu camp gol <span class="duration">0.9s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-04 - Buton activ cu input valid <span class="duration">1.0s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-05 - Cont nou creat automat <span class="duration">3.2s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-06 - Titlul paginii de login este corect <span class="duration">0.9s</span></div>
+
+<div class="sep">──────────────────────────────────────────────</div>
+
+<div class="test-line"><span class="label">test_navigation.py</span><span class="check">&#10003;</span> TC-SE-07 - Navbar prezent dupa login <span class="duration">2.4s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-08 - Brandul WASAphoto este afisat in navbar <span class="duration">2.3s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-09 - Ruta invalida nu crapa aplicatia <span class="duration">1.2s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-10 - Viewport mobil 375x667 <span class="duration">1.1s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-11 - Viewport desktop 1920x1080 <span class="duration">1.0s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-12 - Page load sub 5 secunde <span class="duration">1.4s</span></div>
+
+<div class="sep">──────────────────────────────────────────────</div>
+
+<div class="test-line"><span class="label">test_form_valid.py</span><span class="check">&#10003;</span> TC-SE-13 - Input accepta text alfanumeric normal <span class="duration">1.1s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-14 - Buton dezactivat sub 3 caractere <span class="duration">0.9s</span></div>
+<div class="test-line"><span class="label"></span><span class="check">&#10003;</span> TC-SE-15 - Maxlength limiteaza inputul la 16 caractere <span class="duration">1.0s</span></div>
+
+<div class="summary">
+  <span class="passed">15 passed</span>
+  <span class="stat">Durata: <span>44.65s</span></span>
+  <span class="stat">Browser: <span>Chrome headless</span></span>
+  <span class="stat">Framework: <span>pytest 7.4.3</span></span>
+</div>
+
+</body>
+</html>
